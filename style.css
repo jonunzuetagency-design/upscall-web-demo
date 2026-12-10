@@ -269,3 +269,21 @@ svg.wm{display:block;height:28px;width:89px;color:var(--tinta)}
 .seocase{display:flex;align-items:center;gap:1.4rem;margin-top:2rem;background:var(--tinta);color:var(--crema);border-radius:14px;padding:1.4rem 1.8rem}
 .seocase b{font:italic 500 3.4rem/1 var(--serif);color:var(--ambar);letter-spacing:-.03em}
 .seocase span{font-size:15px;color:var(--niebla);max-width:26rem}
+/* tarjetas de servicios (estilo Nube) */
+.scards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.scard{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--line);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.scard:hover{transform:translateY(-6px);box-shadow:0 24px 50px -20px rgba(26,43,76,.35)}
+.scard__vis{height:210px;border-radius:0}
+.scard__b{padding:1.5rem 1.5rem 1.6rem;display:flex;flex-direction:column;flex:1}
+.scard__n{font:italic 500 1.2rem var(--serif);color:var(--ambar)}
+.scard h3{font:500 1.55rem/1.08 var(--serif);letter-spacing:-.02em;margin:.4rem 0 .6rem}
+.scard p{font-size:15px;color:var(--pizarra);line-height:1.55}
+.scard__go{margin-top:auto;padding-top:1.4rem;font:600 14px var(--sans);color:var(--hondo)}
+.scard__go i{font-style:normal;display:inline-block;transition:transform .4s var(--ease)}
+.scard:hover .scard__go i{transform:translateX(6px)}
+.scard:hover .v1 img:first-child{transform:rotate(-7deg) translate(-6px,-6px)}
+.scard:hover .v1 img:last-child{transform:rotate(5deg) translate(6px,4px)}
+.scard:hover .v2 span:nth-child(1){transform:rotate(-6deg)}.scard:hover .v2 span:nth-child(3){transform:rotate(6deg)}
+.scard.flash{outline:2px solid var(--ambar);outline-offset:4px}
+@media (max-width:1100px){.scards{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.scards{grid-template-columns:1fr}}

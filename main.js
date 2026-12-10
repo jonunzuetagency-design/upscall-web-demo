@@ -24,7 +24,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   document.body.classList.remove('menu-open');
   goTo(t);
-  if (a.dataset.s) { const sv = $(`.sv[data-i="${a.dataset.s}"]`); setTimeout(() => { sv.classList.add('flash'); setTimeout(() => sv.classList.remove('flash'), 1600); }, 900); }
+  if (a.dataset.s) { const sv = $(`.scard[data-i="${a.dataset.s}"]`); setTimeout(() => { sv.classList.add('flash'); setTimeout(() => sv.classList.remove('flash'), 1600); }, 900); }
 });
 $('.burger').addEventListener('click', () => {
   const open = document.body.classList.toggle('menu-open');
@@ -99,11 +99,7 @@ if (reduced) {
   $$('.shead, .ally__in, .faq__in > div:first-child').forEach((el) => gsap.from(el.children, { y: 40, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 82%' } }));
 
   /* Servicios */
-  $$('.sv').forEach((sv) => {
-    gsap.from(sv, { y: 50, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: sv, start: 'top 88%' } });
-    const v = $('.sv__vis', sv);
-    gsap.from(v, { clipPath: 'inset(0 0 0 100% round 16px)', duration: 1.3, ease: 'expo.inOut', scrollTrigger: { trigger: sv, start: 'top 80%' } });
-  });
+  gsap.from('.scard', { y: 60, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.scards', start: 'top 85%' } });
   gsap.from('.v0 span', { scaleX: 0, duration: 1.2, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '.v0', start: 'top 80%' } });
   gsap.from('.v3 span', { scaleY: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.v3', start: 'top 85%' } });
 
