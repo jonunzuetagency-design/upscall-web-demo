@@ -150,9 +150,9 @@ svg.wm{display:block;height:28px;width:89px;color:var(--tinta)}
 /* para quién */
 .who{padding:clamp(6rem,12vw,10rem) 0}
 .who__g{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
-.wc{border-radius:20px;padding:clamp(2rem,4vw,3.2rem);background:#fff;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end}
+.wc{border-radius:20px;padding:clamp(2rem,4vw,3.2rem);background:#fff;min-height:320px;display:flex;flex-direction:column;justify-content:flex-start}
 .wc--d{background:var(--tinta);color:var(--crema)}
-.wc__k{font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--hondo);margin-bottom:auto}
+.wc__k{font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--hondo)}
 .wc--d .wc__k{color:var(--ambar)}
 .wc h3{font:500 clamp(1.7rem,2.8vw,2.4rem)/1.08 var(--serif);letter-spacing:-.02em;margin-top:3rem}
 .wc p{margin-top:.9rem;color:var(--pizarra)}.wc--d p{color:var(--niebla)}
@@ -388,7 +388,7 @@ svg.wm{display:block;height:28px;width:89px;color:var(--tinta)}
 /* Dezetaa: logo y foto */
 .ally__in{align-items:center}
 .ally__card{display:flex;gap:1.2rem;align-items:center;margin-top:2rem;padding:14px 20px 14px 14px;border:1px solid rgba(246,240,228,.14);border-radius:20px;background:rgba(246,240,228,.04);max-width:470px}
-.ally__ph{width:96px;height:118px;object-fit:cover;object-position:50% 20%;border-radius:14px;flex:none}
+.ally__ph{width:96px;height:118px;object-fit:cover;object-position:50% 15%;border-radius:14px;flex:none}
 .ally__card div{display:flex;flex-direction:column;gap:.35rem}
 .ally__logo{height:22px;width:auto;align-self:flex-start;margin-bottom:.5rem}
 .ally__card b{font:500 1.25rem var(--serif);color:var(--crema)}

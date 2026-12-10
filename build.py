@@ -70,3 +70,13 @@ for d, t in [('aviso-legal.html','Aviso legal'),('privacidad.html','Política de
     open(d,'w').write(page(d + '.body', t + ' · Upscall', t + ' de Upscall.'))
 open('automatizacion.html','w').write(page('automatizacion.body.html','Sistemas automatizados · Upscall','Asistentes de venta 24/7, WhatsApp, reservas, CRM y seguimiento automático.'))
 print('proyectos y legales ok')
+
+# Evita que el navegador use CSS/JS antiguos: versión por contenido en cada página
+import hashlib, glob
+def _v(f): return hashlib.md5(open(f,'rb').read()).hexdigest()[:8]
+for h in [x for x in glob.glob('*.html') if '.body.' not in x and '.tpl.' not in x]:
+    t = open(h).read()
+    for f in ('style.css','main.js','sub.js'):
+        t = re.sub(r'(["\'])' + re.escape(f) + r'(\?v=[0-9a-f]+)?\1', lambda m, f=f: m.group(1) + f + '?v=' + _v(f) + m.group(1), t)
+    open(h,'w').write(t)
+print('versiones ok')
