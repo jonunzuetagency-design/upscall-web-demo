@@ -11,7 +11,6 @@ P = [
  (None,'Lumacell','Tienda online · bienestar con luz roja','','shop','s','Próximamente'),
  ('solf','Sol Factory','Centro de estética avanzada en Irun · web y reservas','https://sol-factory-flax.vercel.app','web','s','Prototipo'),
  ('sokoa','Clínica Veterinaria Sokoa','Veterinaria en Hondarribia · web con citas y urgencias','https://sokoa-web.vercel.app','web','l','Prototipo'),
- ('scalp','ScalpTrack','Producto digital · diagnóstico y rutina para la salud capilar','https://scalptrack.vercel.app','web','full','Producto digital'),
 ]
 cards = []
 for img, name, desc, url, f, size, tag in P:
@@ -20,7 +19,7 @@ for img, name, desc, url, f, size, tag in P:
         cards.append(f'<a class="pc pc--{size}" data-f="{f}" href="{url}" target="_blank" rel="noopener"><div class="pc__img"><img src="img/demos/{img}.jpg" alt="Web de {e(name)}" loading="lazy" /><span class="pc__tag"><i></i>{e(tag)}</span></div><div class="pc__meta"><div><h3>{e(name)}</h3><p>{e(desc)}</p></div><span class="pc__go">Ver demo ↗</span></div></a>')
     else:
         cards.append(f'<div class="pc pc--{size} pc--soon" data-f="{f}"><div class="pc__img"><div class="soon"><b>LUMACELL</b><span>Próximamente</span></div><span class="pc__tag"><i></i>{e(tag)}</span></div><div class="pc__meta"><div><h3>{e(name)}</h3><p>{e(desc)}</p></div><span class="pc__go">Muy pronto</span></div></div>')
-strip = ''.join(f'<figure><img src="img/demos/{i}.jpg" alt="" /></figure>' for i in ['lvd','pet','altura','angel','adinfit','solf','sokoa','scalp'])
+strip = ''.join(f'<figure><img src="img/demos/{i}.jpg" alt="" /></figure>' for i in ['lvd','pet','altura','angel','adinfit','solf','sokoa'])
 s = open('index.tpl.html').read().replace('%%SYMBOLS%%', sym).replace('%%PROJECTS%%', ''.join(cards)).replace('%%STRIP%%', strip)
 open('index.html', 'w').write(s)
 print('ok', len(s))
