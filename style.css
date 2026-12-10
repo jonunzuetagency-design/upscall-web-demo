@@ -509,3 +509,5 @@ svg.wm{display:block;height:28px;width:89px;color:var(--tinta)}
 .ph__wa{position:absolute;left:10px;right:10px;top:10px;z-index:4;background:rgba(245,245,245,.97);color:#111;border-radius:18px;padding:11px 14px;font-size:12px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(-130%);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
 .ph__wa b{display:block;font-size:11px;color:#128c4a;margin-bottom:2px}
 .ph__wa.on{transform:none}
+.pdemo{margin:clamp(4rem,8vw,6rem) 0 clamp(1rem,3vw,2rem);padding-top:clamp(3rem,6vw,4.5rem);border-top:1px solid var(--line);max-width:760px}
+.pdemo .lead{margin-top:1rem}

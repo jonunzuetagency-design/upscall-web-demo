@@ -5,12 +5,12 @@ sym = re.search(r'<symbol id="U".*?</symbol>\s*<symbol id="W".*?</symbol>', man,
 P = [
  ('lvd','La Voz Directiva','Podcast de negocios · web con videoteca conectada a YouTube','https://jonunzuetagency-design.github.io/la-voz-directiva-demo/','web','l','Podcast · Web','Una web a la altura de un podcast con invitados de primer nivel: videoteca que se actualiza sola con YouTube, fichas de invitados y una portada con mosaico animado.'),
  ('pet','Pet Silhouette','Tienda online · esculturas personalizadas de mascotas','https://jonunzuetagency-design.github.io/pet-silhouette-demo/','shop','s','Tienda online','Tienda propia sin cuotas: personalizador del pedido, pago con tarjeta y PayPal y una estética de galería de arte.'),
- ('altura','Altura Skydive','Experiencia de paracaidismo · web cinematográfica y tienda','https://jonunzuetagency-design.github.io/altura-skydive-demo/','web','s','Web cinematográfica','Una experiencia que se siente como el salto: secuencia de vídeo controlada con el scroll, reservas y tienda.'),
+ ('solf','Sol Factory','Centro de estética avanzada en Irun · web y reservas','https://sol-factory-flax.vercel.app','web','s','Web y reservas','Web de un centro de estética avanzada con tratamientos explicados y reserva de cita en pocos clics.'),
  ('angel','Ángel Unzueta','Portfolio de dibujante de cómic · Marvel, DC, Star Wars','https://jonunzuetagency-design.github.io/angel-unzueta-demo/','web','l','Portfolio','El portfolio de un dibujante que ha trabajado para Marvel, DC y Star Wars: su obra en primer plano y su Instagram conectado.'),
  ('adinfit','Adinfit Studio','Estudio de entrenamiento +50 en Donostia · landing de captación','https://jonunzuetagency-design.github.io/adinfit-demo/','web','l','Landing de captación','Landing para captar alumnos de más de 50 años: mensaje claro, testimonios y una llamada a la acción que no se pierde.'),
  (None,'Lumacell','Tienda online · bienestar con luz roja','','shop','s','Próximamente',''),
- ('solf','Sol Factory','Centro de estética avanzada en Irun · web y reservas','https://sol-factory-flax.vercel.app','web','s','Web y reservas','Web de un centro de estética avanzada con tratamientos explicados y reserva de cita en pocos clics.'),
  ('sokoa','Clínica Veterinaria Sokoa','Veterinaria en Hondarribia · de no aparecer a nº 1 en Google y en su IA','https://sokoa-web.vercel.app','web','l','Web · SEO nº 1','Antes no aparecía en Google. Hoy es el primer resultado y la clínica que recomienda la IA de Google al buscar «veterinaria Hondarribia».'),
+ ('altura','Altura Skydive','Experiencia de paracaidismo · web cinematográfica y tienda','https://jonunzuetagency-design.github.io/altura-skydive-demo/','web','s','Web cinematográfica','Una experiencia que se siente como el salto: secuencia de vídeo controlada con el scroll, reservas y tienda.'),
 ]
 cards = []
 for img, name, desc, url, f, size, tag, long in P:
@@ -44,7 +44,11 @@ def frame(img, name, url, cls=''):
     return f'<a class="bframe {cls}" href="{url}" target="_blank" rel="noopener"><div class="bframe__bar"><i></i><i></i><i></i><span>{E(name)}</span></div><div class="bframe__vp"><img src="img/full/{img}.jpg?v=5" alt="Web de {E(name)}" loading="lazy" /></div></a>'
 byimg = {p[0]: p for p in P if p[0]}
 frames = ''.join(frame(k, byimg[k][1], byimg[k][3]) for k in ['sokoa','lvd','pet'])
-prows = ''.join(f'<article class="prow" data-r><div class="prow__txt"><span class="prow__n">{n:02d}</span><p class="eyebrow">{E(tag)}</p><h2>{E(name)}</h2><p class="prow__d">{E(long)}</p><a class="btn" href="{url}" target="_blank" rel="noopener">Visitar la web <span aria-hidden="true">↗</span></a></div>{frame(img, name, url, "bframe--l")}</article>' for n, (img, name, desc, url, f, size, tag, long) in enumerate([p for p in P if p[0]], 1))
+prows = ''.join(f'<article class="prow" data-r><div class="prow__txt"><span class="prow__n">{n:02d}</span><p class="eyebrow">{E(tag)}</p><h2>{E(name)}</h2><p class="prow__d">{E(long)}</p><a class="btn" href="{url}" target="_blank" rel="noopener">Visitar la web <span aria-hidden="true">↗</span></a></div>{frame(img, name, url, "bframe--l")}</article>' for n, (img, name, desc, url, f, size, tag, long) in enumerate([p for p in P if p[0] and p[0] != 'altura'], 1))
+_alt = [p for p in P if p[0] == 'altura'][0]
+prows += '<div class="pdemo" data-r><p class="eyebrow">Demos</p><h2 class="h2">Proyectos <em>de muestra.</em></h2><p class="lead">Webs que diseñamos para enseñar lo que se puede conseguir en un sector. No pertenecen a ningún negocio real.</p></div>'
+prows += f'<article class="prow" data-r><div class="prow__txt"><span class="prow__n">Demo</span><p class="eyebrow">{E(_alt[6])}</p><h2>{E(_alt[1])}</h2><p class="prow__d">{E(_alt[7])}</p><a class="btn" href="{_alt[3]}" target="_blank" rel="noopener">Ver la demo <span aria-hidden="true">↗</span></a></div>{frame(_alt[0], _alt[1], _alt[3], "bframe--l")}</article>'
+
 LEG = {}
 import os
 OF = '/private/tmp/claude-501/-Users-jonunzuetaalaba/74393ee2-88e7-415e-9769-b05854f17524/scratchpad/of/'
