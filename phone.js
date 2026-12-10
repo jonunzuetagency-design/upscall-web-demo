@@ -27,49 +27,42 @@
   </div>`;
   const $ = (s) => host.querySelector(s);
   const scr = $('.ph__scr'), sub = $('.ph__sub'), tEl = $('.ph__t'), wa = $('.ph__wa'), wat = $('.ph__wat');
-  const synth = window.speechSynthesis;
-  let voice = null;
-  const pickVoice = () => { const v = synth ? synth.getVoices() : []; voice = v.find((x) => x.lang === 'es-ES' && /Google|Mónica|Monica|Lucia|Paulina|Helena/i.test(x.name)) || v.find((x) => x.lang === 'es-ES') || v.find((x) => /^es/.test(x.lang)) || null; };
-  if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
-
-  let state = 'idle', timer = null, secs = 0, data = {}, token = 0;
-  const say = (txt, next) => {
+  const audio = new Audio(); audio.preload = 'auto';
+  let token = 0;
+  const say = (id, txt, next) => {
     const my = ++token; sub.textContent = txt; scr.classList.add('talk');
     const done = () => { if (my !== token) return; scr.classList.remove('talk'); next && next(); };
-    if (synth) {
-      synth.cancel();
-      const u = new SpeechSynthesisUtterance(txt); u.lang = 'es-ES'; if (voice) u.voice = voice; u.rate = 1.04; u.pitch = 1.02;
-      u.onend = done; u.onerror = () => setTimeout(done, 400);
-      synth.speak(u);
-      setTimeout(() => { if (my === token && !synth.speaking) done(); }, 2500 + txt.length * 70);
-    } else setTimeout(done, 1200 + txt.length * 45);
+    audio.pause(); audio.onended = done; audio.onerror = () => setTimeout(done, 900 + txt.length * 45);
+    audio.src = `img/voz/${id}.mp3?v=1`; audio.currentTime = 0;
+    audio.play().catch(() => setTimeout(done, 900 + txt.length * 45));
   };
+  let state = 'idle', timer = null, secs = 0, data = {};
   const DAYS = { 1: 'hoy', 2: 'mañana', 3: 'el sábado' };
   const HOURS = { 1: '13:30', 2: '14:30', 3: '21:00', 4: '22:00' };
-  const menu = () => { state = 'menu'; say(`Hola, has llamado al ${NAME}. Soy su asistente. Si quieres reservar mesa, pulsa 1. Para horarios y dirección, pulsa 2. Para hablar con el equipo, pulsa 3.`); };
+  const menu = () => { state = 'menu'; say('menu', `¡Hola! Has llamado al ${NAME}. Soy su asistente. Si quieres reservar mesa, pulsa 1. Para horarios y dirección, pulsa 2. Y para hablar con el equipo, pulsa 3.`); };
   function key(k) {
     if (state === 'idle' || state === 'done') return;
     host.querySelector(`[data-k="${k}"]`)?.animate([{ transform: 'scale(.88)' }, { transform: 'none' }], 180);
     if (state === 'menu') {
-      if (k === '1') { state = 'pax'; return say('¡Genial! ¿Para cuántas personas? Marca un número del 1 al 9.'); }
-      if (k === '2') return say('Abrimos de martes a domingo, de una a cuatro y de ocho a once y media de la noche. Estamos junto al puerto. Si quieres reservar, pulsa 1.');
-      if (k === '3') { state = 'done'; return say('Ahora mismo el equipo está atendiendo en sala. Te dejo apuntado y te llamamos en menos de una hora. Te envío un WhatsApp para que lo tengas. ¡Gracias!', () => { notify('📞 Te llamamos en menos de una hora. ¡Gracias por llamar!'); setTimeout(hang, 3800); }); }
-      return say('Perdona, no te he entendido. Pulsa 1 para reservar, 2 para horarios o 3 para hablar con el equipo.');
+      if (k === '1') { state = 'pax'; return say('pax', '¡Genial! ¿Para cuántas personas? Marca un número del 1 al 9.'); }
+      if (k === '2') return say('info', 'Abrimos de martes a domingo, de 13:00 a 16:00 y de 20:00 a 23:30. Estamos junto al puerto. Si quieres reservar, pulsa 1.');
+      if (k === '3') { state = 'done'; return say('team', 'Ahora mismo el equipo está atendiendo en sala. Te dejo apuntado y te llamamos en menos de una hora. Te envío un WhatsApp para que lo tengas. ¡Gracias por llamar!', () => { notify('📞 Te llamamos en menos de una hora. ¡Gracias por llamar!'); setTimeout(hang, 3800); }); }
+      return say('err_menu', 'Perdona, no te he entendido. Pulsa 1 para reservar, 2 para horarios o 3 para hablar con el equipo.');
     }
     if (state === 'pax') {
-      if (!/[1-9]/.test(k)) return say('Marca un número del 1 al 9, por favor.');
+      if (!/[1-9]/.test(k)) return say('err_pax', 'Marca un número del 1 al 9, por favor.');
       data.pax = +k; state = 'day';
-      return say(`Perfecto, ${k === '1' ? 'una persona' : k + ' personas'}. ¿Qué día? Pulsa 1 para hoy, 2 para mañana o 3 para el sábado.`);
+      return say(`day_${k}`, `Perfecto, ${k === '1' ? 'una persona' : k + ' personas'}. ¿Qué día te viene bien? Pulsa 1 para hoy, 2 para mañana o 3 para el sábado.`);
     }
     if (state === 'day') {
-      if (!DAYS[k]) return say('Pulsa 1 para hoy, 2 para mañana o 3 para el sábado.');
-      data.day = DAYS[k]; state = 'hour';
-      return say(`Hay mesa ${data.day}. ¿A qué hora? Pulsa 1 para la una y media, 2 para las dos y media, 3 para las nueve o 4 para las diez de la noche.`);
+      if (!DAYS[k]) return say('err_day', 'Pulsa 1 para hoy, 2 para mañana o 3 para el sábado.');
+      data.day = DAYS[k]; data.d = k; state = 'hour';
+      return say(`hour_${k}`, `Hay mesa ${data.day}. ¿A qué hora? Pulsa 1 para las 13:30, 2 para las 14:30, 3 para las 21:00 o 4 para las 22:00.`);
     }
     if (state === 'hour') {
-      if (!HOURS[k]) return say('Pulsa 1, 2, 3 o 4 para elegir la hora.');
-      data.hour = HOURS[k]; state = 'done';
-      return say(`¡Listo! Mesa para ${data.pax === 1 ? 'una persona' : data.pax + ' personas'}, ${data.day} a las ${data.hour}. Te acabo de enviar la confirmación por WhatsApp. ¡Te esperamos!`, () => {
+      if (!HOURS[k]) return say('err_hour', 'Pulsa 1, 2, 3 o 4 para elegir la hora.');
+      data.hour = HOURS[k]; data.h = k; state = 'done';
+      return say(`ok_${data.pax}_${data.d}_${data.h}`, `¡Listo! Mesa para ${data.pax === 1 ? 'una persona' : data.pax + ' personas'}, ${data.day} a las ${data.hour}. Te acabo de enviar la confirmación por WhatsApp. ¡Te esperamos!`, () => {
         notify(`✅ Reserva confirmada: ${data.pax} ${data.pax === 1 ? 'persona' : 'personas'}, ${data.day} a las ${data.hour}. Si necesitas cambiarla, responde a este mensaje.`);
         setTimeout(hang, 4200);
       });
@@ -77,13 +70,13 @@
   }
   const notify = (t) => { wat.textContent = t; wa.classList.add('on'); };
   function call() {
-    if (synth) { const u = new SpeechSynthesisUtterance(''); synth.speak(u); } // desbloquea el audio en móvil
+    audio.src = 'img/voz/menu.mp3?v=1'; audio.play().then(() => audio.pause()).catch(() => {}); // desbloquea el audio en móvil
     scr.classList.add('live'); state = 'ring'; data = {}; secs = 0; tEl.textContent = '00:00'; sub.textContent = 'Llamando…'; wa.classList.remove('on');
     timer = setInterval(() => { secs++; tEl.textContent = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`; }, 1000);
     setTimeout(() => { if (state === 'ring') menu(); }, 1200);
   }
   function hang() {
-    token++; if (synth) synth.cancel(); clearInterval(timer); state = 'idle';
+    token++; audio.pause(); clearInterval(timer); state = 'idle';
     scr.classList.remove('live', 'talk'); setTimeout(() => wa.classList.remove('on'), 5000);
   }
   $('.ph__call').addEventListener('click', call);
