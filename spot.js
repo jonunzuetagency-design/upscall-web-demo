@@ -5,7 +5,7 @@
     const v = e.target;
     if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
   }), { rootMargin: '200px' });
-  document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); io.observe(v); });
+  document.querySelectorAll('video[data-auto]').forEach((v) => io.observe(v));
 
   // Texto del spot sincronizado con el vídeo (solo mientras se reproduce)
   const CUES = [[0, 'a'], [1.05, 'w1'], [2.55, 'w2'], [4.05, 'w3'], [6.05, 'w4'], [7.6, 'end']];

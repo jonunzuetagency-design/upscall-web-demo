@@ -38,5 +38,5 @@ const runFrame = (vp) => {
 if (!reduced) $$('.bframe__vp').forEach(runFrame);
 /* Vídeos de reels: solo se reproducen cuando se ven */
 const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' });
-$$('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); vio.observe(v); });
+
 addEventListener('load', () => ScrollTrigger.refresh());

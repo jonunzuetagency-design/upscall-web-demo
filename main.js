@@ -46,17 +46,6 @@ $$('.filters button').forEach((b) => b.addEventListener('click', () => {
   ScrollTrigger.refresh();
 }));
 
-/* Cursor «Ver proyecto» sobre proyectos */
-if (fine && !reduced) {
-  const cur = $('.cursor');
-  const x = gsap.quickTo(cur, 'x', { duration: 0.45, ease: 'power3' });
-  const y = gsap.quickTo(cur, 'y', { duration: 0.45, ease: 'power3' });
-  addEventListener('pointermove', (e) => { x(e.clientX); y(e.clientY); });
-  $$('.pc').forEach((c) => {
-    c.addEventListener('pointerenter', () => gsap.to(cur, { scale: 1, duration: 0.4, ease: 'back.out(2)' }));
-    c.addEventListener('pointerleave', () => gsap.to(cur, { scale: 0, duration: 0.3 }));
-  });
-}
 
 /* Manifiesto palabra a palabra */
 const mt = $('[data-words]');

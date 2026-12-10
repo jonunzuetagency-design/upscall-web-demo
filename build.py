@@ -16,10 +16,10 @@ cards = []
 for img, name, desc, url, f, size, tag, long in P:
     e = html.escape
     if img:
-        cards.append(f'<a class="pc pc--{size}" data-f="{f}" href="{url}" target="_blank" rel="noopener"><div class="pc__img"><img src="img/demos/{img}.jpg?v=5" alt="Web de {e(name)}" loading="lazy" /><span class="pc__tag"><i></i>{e(tag)}</span></div><div class="pc__meta"><div><h3>{e(name)}</h3><p>{e(desc)}</p></div><span class="pc__go">Ver proyecto ↗</span></div></a>')
+        cards.append(f'<a class="pc pc--{size}" data-f="{f}" href="{url}" target="_blank" rel="noopener"><div class="pc__img"><img src="img/demos/{img}.webp?v=6" alt="Web de {e(name)}" loading="lazy" /><span class="pc__tag"><i></i>{e(tag)}</span></div><div class="pc__meta"><div><h3>{e(name)}</h3><p>{e(desc)}</p></div><span class="pc__go">Ver proyecto ↗</span></div></a>')
     else:
         cards.append(f'<div class="pc pc--{size} pc--soon" data-f="{f}"><div class="pc__img"><div class="soon"><b>LUMACELL</b><span>Próximamente</span></div><span class="pc__tag"><i></i>{e(tag)}</span></div><div class="pc__meta"><div><h3>{e(name)}</h3><p>{e(desc)}</p></div><span class="pc__go">Muy pronto</span></div></div>')
-strip = ''.join(f'<figure><img src="img/demos/{i}.jpg?v=5" alt="" /></figure>' for i in ['lvd','pet','altura','angel','adinfit','solf','sokoa'])
+strip = ''.join(f'<figure><img src="img/demos/{i}-s.webp?v=6" alt="" /></figure>' for i in ['lvd','pet','altura','angel','adinfit','solf','sokoa'])
 exec(open('_parts.py').read())
 s = open('index.tpl.html').read().replace('%%SCARDS%%', SCARDS).replace('%%FTR%%', FTR).replace('%%SYMBOLS%%', sym).replace('%%PROJECTS%%', ''.join(cards[:4])).replace('%%STRIP%%', strip)
 open('index.html', 'w').write(s)
@@ -36,12 +36,12 @@ E = html.escape
 pods_ids = [('9bEnrQZ6wf8','100K'),('lJarHybdQXs','97K'),('r6VGNv7x1To','47K'),('lFz-TnrRS3s','10K'),('tky8JvgfJcg','9K'),('ZqMsBo_nd9M',''),('LSiIcg4eig0','')]
 pods = ''.join(f'<a class="pod" href="https://www.youtube.com/watch?v={i}" target="_blank" rel="noopener"><div class="pod__img"><img src="https://i.ytimg.com/vi/{i}/maxresdefault.jpg" alt="" loading="lazy" />' + (f'<em>{v} visualizaciones</em>' if v else '') + f'</div><p>{E(byid.get(i,{}).get("title","Episodio de La Voz Directiva"))}</p></a>' for i, v in pods_ids)
 IG = [('De4yIifBwi1','740K'),('DfStK-UhDYS','576K'),('DfpT2ynhNDc','427K'),('DfJ80skgBv6','183K'),('DfDK_UEpZiU','182K')]
-reels = ''.join(f'<a class="rc" href="https://www.instagram.com/reel/{i}/" target="_blank" rel="noopener" data-r><img src="img/reels/lvd-{i}.jpg" alt="Reel de La Voz Directiva" loading="lazy" /><i>REEL</i><span><b>{v}</b>visualizaciones</span></a>' for i, v in IG)
-areels = ''.join(f'<a class="rc" href="https://www.instagram.com/adinfit_studio/" target="_blank" rel="noopener" data-r><video src="img/reels/adinfit-{n}.mp4" poster="img/reels/adinfit-{n}.jpg" muted loop playsinline autoplay preload="none"></video><i>REEL</i><span>{t}</span></a>' for n, t in [(1,'Reto de equilibrio'),(2,'3 frases de gimnasio'),(3,'5 ejercicios +60')])
-mreels = ''.join(f'<a href="https://www.instagram.com/reel/{i}/" target="_blank" rel="noopener"><img src="img/reels/lvd-{i}.jpg" alt="" loading="lazy" /><b>{v}</b></a>' for i, v in IG) + ''.join(f'<a href="https://www.instagram.com/adinfit_studio/"><video src="img/reels/adinfit-{n}.mp4" poster="img/reels/adinfit-{n}.jpg" muted loop playsinline autoplay preload="none"></video><b class="ad">Adinfit</b></a>' for n in (1,2))
+reels = ''.join(f'<a class="rc" href="https://www.instagram.com/reel/{i}/" target="_blank" rel="noopener" data-r><img src="img/reels/lvd-{i}.webp" alt="Reel de La Voz Directiva" loading="lazy" /><i>REEL</i><span><b>{v}</b>visualizaciones</span></a>' for i, v in IG)
+areels = ''.join(f'<a class="rc" href="https://www.instagram.com/adinfit_studio/" target="_blank" rel="noopener" data-r><video src="img/reels/adinfit-{n}.mp4" poster="img/reels/adinfit-{n}.webp" muted loop playsinline data-auto preload="none"></video><i>REEL</i><span>{t}</span></a>' for n, t in [(1,'Reto de equilibrio'),(2,'3 frases de gimnasio'),(3,'5 ejercicios +60')])
+mreels = ''.join(f'<a href="https://www.instagram.com/reel/{i}/" target="_blank" rel="noopener"><img src="img/reels/lvd-{i}.webp" alt="" loading="lazy" /><b>{v}</b></a>' for i, v in IG) + ''.join(f'<a href="https://www.instagram.com/adinfit_studio/"><video src="img/reels/adinfit-{n}.mp4" poster="img/reels/adinfit-{n}.webp" muted loop playsinline data-auto preload="none"></video><b class="ad">Adinfit</b></a>' for n in (1,2))
 mpods = ''.join(f'<a href="https://www.youtube.com/watch?v={i}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/{i}/maxresdefault.jpg" alt="" loading="lazy" /><b>{v} en YouTube</b></a>' for i, v in pods_ids[:3])
 def frame(img, name, url, cls=''):
-    return f'<a class="bframe {cls}" href="{url}" target="_blank" rel="noopener"><div class="bframe__bar"><i></i><i></i><i></i><span>{E(name)}</span></div><div class="bframe__vp"><img src="img/full/{img}.jpg?v=5" alt="Web de {E(name)}" loading="lazy" /></div></a>'
+    return f'<a class="bframe {cls}" href="{url}" target="_blank" rel="noopener"><div class="bframe__bar"><i></i><i></i><i></i><span>{E(name)}</span></div><div class="bframe__vp"><img src="img/full/{img}.webp?v=6" alt="Web de {E(name)}" loading="lazy" /></div></a>'
 byimg = {p[0]: p for p in P if p[0]}
 frames = ''.join(frame(k, byimg[k][1], byimg[k][3]) for k in ['sokoa','lvd','pet'])
 prows = ''.join(f'<article class="prow" data-r><div class="prow__txt"><span class="prow__n">{n:02d}</span><p class="eyebrow">{E(tag)}</p><h2>{E(name)}</h2><p class="prow__d">{E(long)}</p><a class="btn" href="{url}" target="_blank" rel="noopener">Visitar la web <span aria-hidden="true">↗</span></a></div>{frame(img, name, url, "bframe--l")}</article>' for n, (img, name, desc, url, f, size, tag, long) in enumerate([p for p in P if p[0] and p[0] != 'altura'], 1))
