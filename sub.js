@@ -22,4 +22,21 @@ if (!reduced) {
   if (pt) { const loop = gsap.to(pt, { xPercent: -50, duration: 50, ease: 'none', repeat: -1 }); pt.addEventListener('pointerenter', () => loop.timeScale(0.2)); pt.addEventListener('pointerleave', () => loop.timeScale(1)); }
   $$('.rc').forEach((c, i) => gsap.fromTo(c, { y: i % 2 ? 60 : 0 }, { y: i % 2 ? -20 : 30, ease: 'none', scrollTrigger: { trigger: '.rgrid', start: 'top bottom', end: 'bottom top', scrub: true } }));
 }
+/* Webs en movimiento: la captura completa se desplaza sola dentro del marco */
+const runFrame = (vp) => {
+  const img = $('img', vp);
+  const go = () => {
+    const d = img.offsetHeight - vp.clientHeight; if (d < 40) return;
+    if (vp._tl) vp._tl.kill();
+    vp._tl = gsap.timeline({ repeat: -1, yoyo: true, repeatDelay: 1.4, paused: true, delay: 1 })
+      .to(img, { y: -d, duration: Math.max(6, d / 140), ease: 'power1.inOut' });
+    ScrollTrigger.create({ trigger: vp, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? vp._tl.play() : vp._tl.pause()) });
+    const a = vp.closest('.bframe'); a.addEventListener('pointerenter', () => vp._tl.timeScale(2.5)); a.addEventListener('pointerleave', () => vp._tl.timeScale(1));
+  };
+  img.complete && img.naturalHeight ? go() : img.addEventListener('load', go, { once: true });
+};
+if (!reduced) $$('.bframe__vp').forEach(runFrame);
+/* Vídeos de reels: solo se reproducen cuando se ven */
+const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' });
+$$('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); vio.observe(v); });
 addEventListener('load', () => ScrollTrigger.refresh());

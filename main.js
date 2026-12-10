@@ -1,4 +1,4 @@
-/* Upscall · demo web — animaciones con GSAP + Lenis */
+/* Upscall · web — animaciones con GSAP + Lenis */
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,7 +46,7 @@ $$('.filters button').forEach((b) => b.addEventListener('click', () => {
   ScrollTrigger.refresh();
 }));
 
-/* Cursor «Ver demo» sobre proyectos */
+/* Cursor «Ver proyecto» sobre proyectos */
 if (fine && !reduced) {
   const cur = $('.cursor');
   const x = gsap.quickTo(cur, 'x', { duration: 0.45, ease: 'power3' });
@@ -100,7 +100,6 @@ if (reduced) {
 
   /* Servicios */
   gsap.from('.scard', { y: 60, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.scards', start: 'top 85%' } });
-  gsap.from('.v0 span', { scaleX: 0, duration: 1.2, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '.v0', start: 'top 80%' } });
   gsap.from('.v3 span', { scaleY: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.v3', start: 'top 85%' } });
 
   /* Proyectos: aparición y parallax interno */
