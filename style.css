@@ -387,8 +387,8 @@ svg.wm{display:block;height:28px;width:89px;color:var(--tinta)}
 .adreel__cta{font-size:.85rem;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px}
 /* Dezetaa: logo y foto */
 .ally__in{align-items:center}
-.ally__card{display:flex;gap:1.2rem;align-items:center;margin-top:2rem;padding:14px 20px 14px 14px;border:1px solid rgba(246,240,228,.14);border-radius:20px;background:rgba(246,240,228,.04);max-width:470px}
-.ally__ph{width:96px;height:118px;object-fit:cover;object-position:50% 15%;border-radius:14px;flex:none}
+.ally__card{display:flex;gap:1.2rem;align-items:center;margin-top:2rem;padding:14px 20px 14px 14px;border:1px solid rgba(246,240,228,.14);border-radius:20px;background:rgba(246,240,228,.04);max-width:520px}
+.ally__ph{width:128px;height:158px;object-fit:cover;object-position:50% 20%;border-radius:14px;flex:none}
 .ally__card div{display:flex;flex-direction:column;gap:.35rem}
 .ally__logo{height:22px;width:auto;align-self:flex-start;margin-bottom:.5rem}
 .ally__card b{font:500 1.25rem var(--serif);color:var(--crema)}

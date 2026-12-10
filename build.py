@@ -21,7 +21,7 @@ for img, name, desc, url, f, size, tag, long in P:
         cards.append(f'<div class="pc pc--{size} pc--soon" data-f="{f}"><div class="pc__img"><div class="soon"><b>LUMACELL</b><span>Próximamente</span></div><span class="pc__tag"><i></i>{e(tag)}</span></div><div class="pc__meta"><div><h3>{e(name)}</h3><p>{e(desc)}</p></div><span class="pc__go">Muy pronto</span></div></div>')
 strip = ''.join(f'<figure><img src="img/demos/{i}.jpg?v=5" alt="" /></figure>' for i in ['lvd','pet','altura','angel','adinfit','solf','sokoa'])
 exec(open('_parts.py').read())
-s = open('index.tpl.html').read().replace('%%SCARDS%%', SCARDS).replace('%%FTR%%', FTR).replace('%%SYMBOLS%%', sym).replace('%%PROJECTS%%', ''.join(cards)).replace('%%STRIP%%', strip)
+s = open('index.tpl.html').read().replace('%%SCARDS%%', SCARDS).replace('%%FTR%%', FTR).replace('%%SYMBOLS%%', sym).replace('%%PROJECTS%%', ''.join(cards[:4])).replace('%%STRIP%%', strip)
 open('index.html', 'w').write(s)
 print('ok', len(s))
 
