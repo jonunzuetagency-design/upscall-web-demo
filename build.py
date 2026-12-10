@@ -64,7 +64,8 @@ def page(body, title, desc):
     h = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{desc}"', h)
     h = h.replace('%%SYMBOLS%%', sym)
     scripts = '<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>\n<script src="sub.js"></script>\n</body>\n</html>\n'
-    b = open(body).read().replace('%%CTA%%', CTA).replace('%%PODS%%', pods + pods).replace('%%REELS%%', reels).replace('%%AREELS%%', areels).replace('%%MREELS%%', mreels).replace('%%MPODS%%', mpods).replace('%%FRAMES%%', frames).replace('%%PROWS%%', prows).replace('%%SCARDS%%', SCARDS)
+    b = open(body).read().replace('%%CTA%%', CTA).replace('%%PODS%%', pods + pods).replace('%%REELS%%', reels).replace('%%AREELS%%', areels).replace('%%MREELS%%', mreels).replace('%%MPODS%%', mpods).replace('%%FRAMES%%', frames).replace('%%PROWS%%', prows).replace('%%SCARDS%%', SCARDS_IN)
+    if 'id="contacto"' not in b: b += CTA
     return h + HDR + b + '</main>\n\n' + FTR + scripts
 open('servicios.html','w').write(page('servicios.body.html','Servicios · Upscall','Web, SEO y GEO, gestión de redes sociales, publicidad y automatización.'))
 open('redes-sociales.html','w').write(page('redes.body.html','Gestión de redes sociales · Upscall','Community management y contenido: estrategia, reels, edición y gestión de redes. Caso La Voz Directiva.'))
@@ -72,6 +73,9 @@ print('interiores ok')
 open('proyectos.html','w').write(page('proyectos.body.html','Proyectos · Upscall','Webs, tiendas online y experiencias digitales diseñadas a medida.'))
 for d, t in [('aviso-legal.html','Aviso legal'),('privacidad.html','Política de privacidad'),('cookies.html','Política de cookies')]:
     open(d,'w').write(page(d + '.body', t + ' · Upscall', t + ' de Upscall.'))
+open('preguntas.html','w').write(page('preguntas.body.html','Preguntas frecuentes · Upscall','Respuestas sobre precios, plazos, webs, redes, publicidad y sistemas automatizados.'))
+open('publicidad.html','w').write(page('publicidad.body.html','Publicidad · Upscall','Campañas en Meta Ads y Google Ads con creatividades propias y cada euro medido.'))
+open('quienes-somos.html','w').write(page('quienes.body.html','Quiénes somos · Upscall','Las personas detrás de Upscall.'))
 open('automatizacion.html','w').write(page('automatizacion.body.html','Sistemas automatizados · Upscall','Asistentes de venta 24/7, WhatsApp, reservas, CRM y seguimiento automático.'))
 print('proyectos y legales ok')
 

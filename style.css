@@ -511,3 +511,8 @@ svg.wm{display:block;height:28px;width:89px;color:var(--tinta)}
 .ph__wa.on{transform:none}
 .pdemo{margin:clamp(4rem,8vw,6rem) 0 clamp(1rem,3vw,2rem);padding-top:clamp(3rem,6vw,4.5rem);border-top:1px solid var(--line);max-width:760px}
 .pdemo .lead{margin-top:1rem}
+/* Navegación entre secciones y páginas */
+.sblock{scroll-margin-top:84px}
+.faq--page{padding:clamp(3rem,6vw,5rem) 0}
+.faq--page + .faq--page{border-top:1px solid var(--line)}
+.adreel--big{margin:0;aspect-ratio:16/8}

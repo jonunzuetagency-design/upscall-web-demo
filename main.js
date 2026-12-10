@@ -96,7 +96,7 @@ if (reduced) {
   gsap.to('.mani__t .w', { opacity: 1, stagger: 0.06, ease: 'none', scrollTrigger: { trigger: '.mani__t', start: 'top 80%', end: 'bottom 50%', scrub: true } });
 
   /* Titulares y bloques */
-  $$('.shead, .ally__in, .faq__in > div:first-child').forEach((el) => gsap.from(el.children, { y: 40, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 82%' } }));
+  $$('.shead, .ally__in').forEach((el) => gsap.from(el.children, { y: 40, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 82%' } }));
 
   /* Servicios */
   gsap.from('.scard', { y: 60, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.scards', start: 'top 85%' } });
@@ -114,7 +114,6 @@ if (reduced) {
 
   /* Para quién y FAQ */
   gsap.from('.wc', { y: 60, opacity: 0, duration: 1.2, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '.who__g', start: 'top 85%' } });
-  gsap.from('.acc details', { y: 24, opacity: 0, duration: 0.9, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: '.acc', start: 'top 85%' } });
 
   /* Cierre */
   gsap.from('.cta__t', { yPercent: 30, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.cta', start: 'top 70%' } });
