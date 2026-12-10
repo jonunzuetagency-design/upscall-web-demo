@@ -100,7 +100,6 @@ if (reduced) {
 
   /* Servicios */
   gsap.from('.scard', { y: 60, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.scards', start: 'top 85%' } });
-  gsap.from('.v3 span', { scaleY: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.v3', start: 'top 85%' } });
 
   /* Proyectos: aparición y parallax interno */
   $$('.pc').forEach((c) => {
